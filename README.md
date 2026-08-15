@@ -1,31 +1,57 @@
-# 📊 Customer Churn Analysis
 
-An end-to-end **Data Analytics & Business Intelligence project** focused on analyzing customer churn behavior, identifying key churn drivers, and generating actionable business insights using **Python, SQL, Excel, and Power BI**.
+# 📊 Customer Churn Analysis & Prediction
 
----
+An end-to-end Data Analytics, Business Intelligence, and Machine Learning project** focused on analyzing customer churn behavior, identifying key churn drivers, building interactive Power BI dashboards, and predicting customers who are at higher risk of churn.
 
-## 📌 Project Overview
+The project combines **Python, Pandas, SQL, Power BI, DAX, and Machine Learning** to transform raw customer data into meaningful business insights and predictive customer-risk information.
 
-The **Customer Churn Analysis Dashboard** analyzes customer behavior and identifies the key factors influencing customer churn and retention.
+📌 Project Overview
 
-Using the **Telco Customer Churn dataset containing 7,043 customer records**, the project transforms raw customer data into meaningful insights through **data cleaning, exploratory data analysis, SQL analysis, KPI development, and interactive Power BI dashboards**.
+Customer churn is a major challenge for subscription-based businesses. Understanding why customers leave and identifying customers who are likely to churn can help businesses improve customer retention and reduce potential revenue loss.
 
----
+This project analyzes the **Telco Customer Churn dataset** containing **7,043 customer records and 21 columns**.
+
+The project follows an end-to-end data analytics and machine learning workflow:
+
+Raw Customer Data
+       ↓
+Data Cleaning
+       ↓
+Exploratory Data Analysis
+       ↓
+SQL Analysis
+       ↓
+Power BI Dashboard
+       ↓
+Business Insights
+       ↓
+Machine Learning
+       ↓
+Model Evaluation
+       ↓
+Churn Prediction
+       ↓
+Customer Risk Classification
+
 
 ## 🎯 Problem Statement
 
-Customer churn is a major challenge for subscription-based businesses. Losing existing customers can negatively impact revenue and long-term business growth.
+Customer churn can significantly affect the revenue and growth of subscription-based businesses.
 
-The objective of this project is to:
+The objective of this project is to analyze customer behavior, identify the major factors associated with churn, and develop a machine learning model that can help identify customers who are at higher risk of leaving the company.
+
+The project aims to:
 
 * Analyze customer churn patterns
-* Identify high-risk customer segments
-* Understand the major factors contributing to churn
-* Analyze customer behavior based on tenure, contracts, charges, and services
-* Build an interactive dashboard for business decision-making
-* Provide actionable recommendations to improve customer retention
+* Identify major churn drivers
+* Understand customer behavior across different segments
+* Analyze churn based on tenure, contract, payment method, services, and charges
+* Build interactive Power BI dashboards
+* Compare multiple machine learning classification models
+* Predict customer churn probability
+* Classify customers based on churn risk
+* Generate actionable business recommendations for customer retention
 
----
 
 ## 🎯 Project Objectives
 
@@ -35,27 +61,32 @@ The objective of this project is to:
 * Analyze churn by payment method
 * Analyze churn by internet service
 * Study the relationship between tenure and churn
-* Analyze monthly charges and churn
-* Segment customers based on demographic and service attributes
-* Develop an interactive Power BI dashboard
-* Generate business recommendations
+* Analyze monthly and total charges
+* Analyze customer service usage
+* Perform customer segmentation
+* Build interactive Power BI dashboards
+* Develop machine learning models for churn prediction
+* Compare model performance using classification metrics
+* Generate customer churn probabilities
+* Categorize customers into different risk levels
+* Provide actionable business recommendations
 
----
 
 ## 🛠️ Tools & Technologies
 
-| Tool          | Purpose                     |
-| ------------- | --------------------------- |
-| 🐍 Python     | Data Cleaning & EDA         |
-| 🐼 Pandas     | Data Manipulation           |
-| 🔢 NumPy      | Numerical Operations        |
-| 📈 Matplotlib | Data Visualization          |
-| 🗄️ SQL       | Data Analysis & KPI Queries |
-| 📊 Power BI   | Interactive Dashboard       |
-| 📗 Excel      | Data Inspection             |
-| 🌐 GitHub     | Project Documentation       |
+| Tool / Technology | Purpose                               |
+| ----------------- | ------------------------------------- |
+| 🐍 Python         | Data Cleaning, EDA & Machine Learning |
+| 🐼 Pandas         | Data Manipulation & Cleaning          |
+| 🔢 NumPy          | Numerical Operations                  |
+| 📈 Matplotlib     | Data Visualization                    |
+| 🤖 Scikit-learn   | Machine Learning                      |
+| 🗄️ SQL           | Data Analysis & KPI Queries           |
+| 📊 Power BI       | Interactive Dashboard                 |
+| 📐 DAX            | KPI & Business Measures               |
+| 📗 Excel          | Data Inspection                       |
+| 🌐 GitHub         | Project Documentation                 |
 
----
 
 ## 📂 Dataset Information
 
@@ -71,7 +102,7 @@ The objective of this project is to:
 
 ### Dataset Categories
 
-**Customer Information**
+### 👤 Customer Information
 
 * Customer ID
 * Gender
@@ -79,14 +110,14 @@ The objective of this project is to:
 * Partner
 * Dependents
 
-**Account Information**
+### 💳 Account Information
 
 * Tenure
 * Contract
 * Paperless Billing
 * Payment Method
 
-**Services**
+### 🌐 Services
 
 * Phone Service
 * Multiple Lines
@@ -98,22 +129,21 @@ The objective of this project is to:
 * Streaming TV
 * Streaming Movies
 
-**Billing**
+💰 Billing
 
 * Monthly Charges
 * Total Charges
 
-**Target**
+🎯 Target Variable
 
-* Churn
+Churn
 
----
 
-## 🧹 Data Cleaning
+🧹 Data Cleaning
 
 Data cleaning was performed using **Python and Pandas**.
 
-### Steps Performed
+ Steps Performed
 
 1. Loaded the raw CSV dataset.
 2. Inspected dataset dimensions and data types.
@@ -123,15 +153,18 @@ Data cleaning was performed using **Python and Pandas**.
 6. Replaced blank values with `NaN`.
 7. Converted `TotalCharges` from object/text to numeric.
 8. Removed records containing missing values.
-9. Standardized categorical/text columns.
-10. Created customer tenure groups.
-11. Validated the cleaned dataset.
-12. Exported the cleaned dataset for further analysis.
+9. Validated the cleaned dataset.
+10. Created customer tenure groups for analysis.
+11. Prepared the cleaned dataset for further analysis and machine learning.
+12. Exported the cleaned dataset for Power BI and other analysis.
 
 ### Example
 
-```python
-df["TotalCharges"] = df["TotalCharges"].replace(" ", np.nan)
+python
+df["TotalCharges"] = df["TotalCharges"].replace(
+    " ",
+    np.nan
+)
 
 df["TotalCharges"] = pd.to_numeric(
     df["TotalCharges"],
@@ -144,15 +177,12 @@ df.to_csv(
     "Customer_Churn_Clean.csv",
     index=False
 )
-```
 
----
-
-## 🔎 Exploratory Data Analysis
+ 🔎 Exploratory Data Analysis
 
 EDA was performed to understand customer behavior and identify patterns associated with churn.
 
-### Areas Analyzed
+Areas Analyzed
 
 * Churn distribution
 * Contract type
@@ -167,16 +197,16 @@ EDA was performed to understand customer behavior and identify patterns associat
 * Tech support
 * Online security
 * Paperless billing
+* Customer services
 
----
 
-# 📊 Power BI Dashboard
+#📊 Power BI Dashboard
 
 The Power BI report consists of two main pages.
 
-## 📄 Page 1 — Executive Dashboard
+📄 Page 1 — Executive Dashboard
 
-### KPIs
+KPIs
 
 * 👥 Total Customers
 * 📉 Churn Rate
@@ -186,7 +216,7 @@ The Power BI report consists of two main pages.
 * 💵 Total Revenue
 * 🔄 Retention Rate
 
-### Visualizations
+Visualizations
 
 * Churn by Contract Type
 * Churn by Payment Method
@@ -194,9 +224,9 @@ The Power BI report consists of two main pages.
 * Churn by Gender
 * Churn by Senior Citizen
 * Customer Segmentation
-* Interactive Slicers
+* Interactive KPI Cards
 
-### Filters
+Filters / Slicers
 
 * Gender
 * Contract
@@ -205,9 +235,9 @@ The Power BI report consists of two main pages.
 
 ---
 
-## 📄 Page 2 — Customer Insights
+ 📄 Page 2 — Customer Insights
 
-### Visualizations
+Visualizations
 
 * 📊 Churn by Tenure Group
 * 💰 Average Monthly Charges by Churn
@@ -216,221 +246,416 @@ The Power BI report consists of two main pages.
 * 🛠️ Tech Support vs Churn
 * 🔐 Online Security vs Churn
 * 🧾 Paperless Billing vs Churn
+* 📋 Customer Details Table
 
----
+ Customer Details Table
 
-## 📸 Dashboard Preview
+* Customer ID
+* Gender
+* Tenure
+* Contract
+* Internet Service
+* Payment Method
+* Monthly Charges
+* Total Charges
+* Churn
 
-### Executive Dashboard
 
-> Add your Power BI dashboard screenshot here.
+# 🤖 Machine Learning — Churn Prediction
 
-```text
-![Executive Dashboard](Dashboard/dashboard_page_1.png)
-```
+After completing the data analysis and Power BI dashboard, a machine learning component was added to predict customer churn.
 
-### Customer Insights
+The target variable was converted into binary form:
 
-> Add your second dashboard screenshot here.
 
-```text
-![Customer Insights](Dashboard/dashboard_page_2.png)
-```
+No  → 0
+Yes → 1
 
----
 
-# 📈 Key Insights
+The customerID column was excluded from model training because it is an identifier and does not provide meaningful predictive information.
+
+ Machine Learning Workflow
+
+Clean Dataset
+      ↓
+Feature Selection
+      ↓
+Target Encoding
+      ↓
+Train-Test Split
+      ↓
+Data Preprocessing
+      ↓
+Model Training
+      ↓
+Model Evaluation
+      ↓
+Model Comparison
+      ↓
+Best Model Selection
+      ↓
+Churn Probability
+      ↓
+Risk Classification
+
+🧠 Machine Learning Models
+
+Three classification models were developed and evaluated:
+
+ 1. Logistic Regression
+
+Used as a baseline classification model to establish initial predictive performance.
+
+ 2. Decision Tree
+
+Used to capture non-linear relationships between customer characteristics and churn.
+
+ 3. Random Forest
+
+An ensemble learning model that combines multiple decision trees to improve predictive performance and robustness.
+
+ 📈 Model Performance
+
+| Model               |   Accuracy |  Precision |     Recall |   F1 Score |    ROC-AUC |
+| ------------------- | ---------: | ---------: | ---------: | ---------: | ---------: |
+| Logistic Regression | **80.45%** | **64.95%** |     57.49% |     60.99% | **83.59%** |
+| Decision Tree       |     78.96% |     60.21% |     61.50% |     60.85% |     82.96% |
+| Random Forest       |     74.77% |     51.71% | **77.01%** | **61.87%** |     83.43% |
+
+🏆 Selected Model — Random Forest
+
+Random Forest was selected as the final churn prediction model because it achieved the highest **Recall (77.01%)** and **F1 Score (61.87%)** among the evaluated models.
+
+Recall is particularly important for this project because the business objective is to identify as many customers who are actually likely to churn as possible.
+
+Although Logistic Regression achieved higher accuracy, Random Forest provided substantially higher recall, making it more useful for identifying potential churners.
+
+ 🎯 Churn Probability & Risk Classification
+
+The selected Random Forest model generates a **churn probability** for each customer.
+
+For example:
+
+Customer A → 3.38%  → Low Risk
+Customer B → 82.63% → High Risk
+Customer C → 2.74%  → Low Risk
+Customer D → 28.94% → Low Risk
+Customer E → 65.52% → Medium Risk
+
+
+To make the model output easier to understand from a business perspective, customers were categorized into three risk levels.
+
+| Churn Probability | Risk Category  |
+| ----------------- | -------------- |
+| ≥ 70%             | 🔴 High Risk   |
+| 40% – 69.99%      | 🟠 Medium Risk |
+| < 40%             | 🟢 Low Risk    |
+
+This allows the business team to prioritize customers who require immediate retention attention.
+
+
+ 📈 Key Insights
 
 * 📊 Approximately **26.5% of customers have churned**, indicating a significant customer retention challenge.
-* 📄 **Month-to-Month contract customers** show the highest churn compared with One-Year and Two-Year contracts.
-* 💳 **Electronic Check** users show the highest churn among payment methods.
+* 📄 **Month-to-Month contract customers** show the highest churn compared with One-Year and Two-Year contract customers.
+* 💳 **Electronic Check** users show higher churn among payment methods.
 * 🌐 **Fiber Optic** customers show higher churn compared with DSL customers.
 * ⏳ Customers with **0–12 months of tenure** are more likely to churn.
 * 💰 Customers with **higher monthly charges** show a greater likelihood of churn.
 * 🛠️ Customers without **Tech Support** show higher churn.
 * 🔐 Customers without **Online Security** show higher churn.
 * 📑 Long-term contract customers demonstrate stronger retention.
+* 🤖 Machine learning provides an additional predictive layer by assigning customers a **churn probability and risk category**.
 
----
 
-# 💡 Business Recommendations
+💡 Business Recommendations
 
-### 1. Promote Long-Term Contracts
+ 1. Promote Long-Term Contracts
 
-Encourage Month-to-Month customers to move toward One-Year or Two-Year contracts through discounts, loyalty benefits, and promotional offers.
+Encourage Month-to-Month customers to move toward One-Year or Two-Year contracts through discounts, loyalty benefits, and targeted offers.
 
-### 2. Improve New Customer Retention
+ 2. Improve New Customer Retention
 
-Customers in their first 12 months show higher churn. Introduce stronger onboarding, personalized communication, and early engagement programs.
+Customers in their first 12 months show higher churn. Businesses should focus on:
 
-### 3. Review High Monthly Charges
+* Better onboarding
+* Early customer engagement
+* Personalized communication
+* Proactive support
 
-Analyze customers with higher monthly charges and provide personalized plans, discounts, or bundled services where appropriate.
+ 3. Monitor High-Risk Customers
 
-### 4. Improve Fiber Optic Customer Experience
+Use the ML churn probability to identify customers who have a high predicted risk of churn.
 
-Investigate service quality, pricing, technical issues, and customer satisfaction among Fiber Optic users.
+Prioritize:
 
-### 5. Promote Support Services
+High-Risk Customer
+       ↓
+Personalized Offer
+       ↓
+Customer Support
+       ↓
+Retention Campaign
 
-Encourage customers to use Tech Support and Online Security services to improve their overall service experience.
 
-### 6. Investigate Payment Behavior
+4. Review Higher Monthly Charges
 
-Analyze why Electronic Check users have higher churn and improve the payment experience or encourage alternative payment methods.
+Analyze customers with higher monthly charges and provide suitable plans, bundles, or loyalty offers where appropriate.
 
----
+ 5. Improve Customer Support
 
-# 📐 Important DAX Measures
+Promote Tech Support and Online Security services to improve customer experience and potentially reduce churn.
 
-### Total Customers
+ 6. Investigate Payment Behavior
 
-```DAX
+Analyze why Electronic Check users show higher churn and encourage convenient alternative payment methods where appropriate.
+
+ 📐 Important DAX Measures
+
+ Total Customers
+
+DAX
 Total Customers =
 DISTINCTCOUNT(Sheet1[customerID])
-```
 
-### Total Churned Customers
+Total Churned Customers
 
-```DAX
+DAX
 Total Churned Customers =
 CALCULATE(
     COUNT(Sheet1[customerID]),
     Sheet1[Churn] = "Yes"
 )
-```
+ Active Customers
 
-### Active Customers
-
-```DAX
+DAX
 Active Customers =
 CALCULATE(
     COUNT(Sheet1[customerID]),
     Sheet1[Churn] = "No"
 )
-```
+ Churn Rate
 
-### Churn Rate
-
-```DAX
+DAX
 Churn Rate % =
 DIVIDE(
     [Total Churned Customers],
     [Total Customers],
     0
 )
-```
 
-### Retention Rate
+ Retention Rate
 
-```DAX
+DAX
 Retention Rate % =
 DIVIDE(
     [Active Customers],
     [Total Customers],
     0
 )
-```
 
-### Average Monthly Charges
+ Average Monthly Charges
 
-```DAX
+DAX
 Average Monthly Charges =
 AVERAGE(Sheet1[MonthlyCharges])
-```
+Total Revenue
 
-### Total Revenue
-
-```DAX
+DAX
 Total Revenue =
 SUM(Sheet1[TotalCharges])
-```
 
----
 
 # 📁 Project Structure
 
-```text
-Customer-Churn-Analysis/
+Customer_Churn_Analysis/
 │
-├── 📂 Data/
-│   ├── Telco-Customer-Churn.csv
-│   └── Customer_Churn_Clean.csv
-│
-├── 📂 Python/
-│   └── Customer_Churn_Analysis.ipynb
-│
-├── 📂 PowerBI/
-│   └── Customer_Churn_Dashboard.pbix
-│
-├── 📂 Dashboard/
+├── 📂 dashboard/
 │   ├── dashboard_page_1.png
 │   └── dashboard_page_2.png
 │
-├── 📂 Report/
+├── 📂 data/
+│   ├── Customer_Churn.csv
+│   ├── Customer_Churn_Clean.csv
+│   └── Customer_Churn_ML_Predictions.csv
+│
+├── 📂 powerbi/
+│   └── Customer_Churn_Dashboard.pbix
+│
+├── 📂 report/
 │   └── Customer_Churn_Analysis_Report.pdf
 │
+├── Churn_analysis.ipynb
+│
 └── README.md
-```
 
----
+🚀 Complete Project Workflow
 
-# 🚀 Project Workflow
+                  CUSTOMER CHURN PROJECT
+                           │
+                           ▼
+                   Raw Telco Dataset
+                           │
+                           ▼
+                    Data Cleaning
+                     Python/Pandas
+                           │
+                           ▼
+                          EDA
+                    Python/Matplotlib
+                           │
+              ┌────────────┴────────────┐
+              ▼                         ▼
+        SQL Analysis               Power BI
+              │                         │
+              ▼                         ▼
+        KPI Analysis             Interactive
+        & Segmentation             Dashboard
+              │                         │
+              └────────────┬────────────┘
+                           ▼
+                   Business Insights
+                           │
+                           ▼
+                  Machine Learning
+                           │
+              ┌────────────┼────────────┐
+              ▼            ▼            ▼
+          Logistic      Decision      Random
+         Regression       Tree        Forest
+              │            │            │
+              └────────────┼────────────┘
+                           ▼
+                    Model Comparison
+                           │
+                           ▼
+                     Best Model
+                           │
+                           ▼
+                   Churn Probability
+                           │
+                           ▼
+                    Risk Category
+                           │
+              ┌────────────┼────────────┐
+              ▼            ▼            ▼
+          High Risk    Medium Risk    Low Risk
+              │
+              ▼
+       Retention Strategy
 
-```text
-Raw Dataset
-     ↓
-Data Cleaning
-     ↓
-Exploratory Data Analysis
-     ↓
-SQL Analysis
-     ↓
-KPI Development
-     ↓
-Power BI Visualization
-     ↓
-Business Insights
-     ↓
-Recommendations
-```
 
----
+🧠 Skills Demonstrated
 
-# 🧠 Skills Demonstrated
+Data Analytics
 
 * Data Cleaning
 * Data Transformation
 * Exploratory Data Analysis
+* Customer Segmentation
+* KPI Analysis
+* Business Analysis
+
+Python
+
 * Pandas
 * NumPy
-* SQL
-* Power BI
-* DAX
-* KPI Development
-* Customer Segmentation
+* Matplotlib
+* Data Preprocessing
+
+ SQL
+
+* Data Aggregation
+* Filtering
+* KPI Queries
+* Customer Analysis
+
+ Power BI
+
+* Dashboard Development
 * Data Visualization
-* Dashboard Design
-* Business Intelligence
-* Data Storytelling
+* Interactive Slicers
+* KPI Cards
+* DAX
+* Business Reporting
+
+ Machine Learning
+
+* Train-Test Split
+* Feature Preprocessing
+* Categorical Encoding
+* Feature Scaling
+* Logistic Regression
+* Decision Tree
+* Random Forest
+* Classification Metrics
+* Churn Probability
+* Risk Classification
+
+ Business Intelligence
+
+* Insight Generation
+* Customer Retention Analysis
+* Risk-Based Segmentation
 * Business Recommendations
+* Data Storytelling
+
+ 📸 Dashboard Preview
+
+ Executive Dashboard
+
+![Executive Dashboard](dashboard/dashboard_page_1.png)
+
+ Customer Insights
+
+![Customer Insights](dashboard/dashboard_page_2.png)
+
+
+
+ 📄 Project Report
+
+A detailed project report covering the complete project is available in the `report` folder.
+
+The report includes:
+
+* Project Overview
+* Dataset Information
+* Data Cleaning
+* Exploratory Data Analysis
+* Power BI Dashboard
+* KPI Analysis
+* Business Insights
+* Machine Learning
+* Model Evaluation
+* Churn Prediction
+* Business Recommendations
+* Conclusion
 
 ---
 
 # 📌 Conclusion
 
-This project demonstrates how customer data can be transformed into actionable business intelligence using Python, SQL, and Power BI.
+This project demonstrates an end-to-end approach to **customer churn analysis and prediction**.
 
-The analysis identifies important churn drivers such as **contract type, tenure, payment method, internet service, monthly charges, and additional services**. These insights can help businesses identify high-risk customer segments and develop targeted retention strategies.
+Python and Pandas were used for data cleaning and exploratory analysis, SQL was used for analytical queries, Power BI was used to build interactive dashboards, and Scikit-learn was used to develop and evaluate machine learning models.
 
----
+The analysis identified important churn drivers such as **contract type, tenure, payment method, internet service, monthly charges, Tech Support, and Online Security**.
 
-## 👨‍💻 Author
+The machine learning component further extends the project by assigning each customer a **predicted churn probability and risk category**, helping businesses prioritize customers who may require retention efforts.
 
-**Aman Kumar**
+Overall, the project demonstrates how raw customer data can be transformed into **actionable business intelligence, predictive insights, and data-driven customer retention strategies**.
 
-**Data Analyst | SQL | Python | Power BI | Excel**
+
+
+ 👨‍💻 Author
+
+ Aman Kumar
+
+**Data Analyst | Python | SQL | Power BI | Excel | Machine Learning**
 
 ---
 
 ⭐ If you found this project useful, consider giving the repository a star!
+
+```
+```
